@@ -1,7 +1,10 @@
 # Praktikum & Mini Project Machine Learning
 M.TAUFIQ NUR KHAFAZI
+
 202343500167
+
 R7B
+
 Repository ini berisi rangkaian notebook praktikum Machine Learning (Bab 1–14) beserta implementasi aplikasi web **FinSight — Analisis Risiko Anggaran Bulanan** untuk deteksi dini potensi *over-budget* berbasis model *Gradient Boosting Classifier*.
 
 ## Live Demo Aplikasi
