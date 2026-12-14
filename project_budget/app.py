@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import joblib
 import pandas as pd
@@ -123,7 +124,8 @@ st.markdown("""
 # 3. Load Model Terlatih
 @st.cache_resource
 def load_model():
-    return joblib.load("model_budget_terbaik.pkl")
+    model_path = os.path.join(os.path.dirname(__file__), "model_budget_terbaik.pkl")
+    return joblib.load(model_path)
 
 model = load_model()
 
