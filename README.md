@@ -27,6 +27,7 @@ Akses dan uji coba aplikasi web **FinSight** secara langsung melalui tautan beri
 12. `Bab12_Neural_Network_MLP.ipynb` — Artificial Neural Network (MLP)
 13. `Bab13_CNN_Transfer_Learning.ipynb` — Convolutional Neural Network (CNN) & Transfer Learning
 14. `Bab14_Pemilihan_Model_Deployment_Streamlit.ipynb` — Pemilihan Model Terbaik & Deployment Streamlit
+15.  `FinSight_Mini_Project_ML_R7B.ipynb`
 
 ## Struktur Folder
 - `project_budget/app.py` — Antarmuka dashboard interaktif Streamlit (*FinSight*).
