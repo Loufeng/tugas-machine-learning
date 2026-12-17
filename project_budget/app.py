@@ -55,13 +55,22 @@ FEATURE_COLS = [
     "rasio_kebutuhan_tetap", "rasio_lifestyle", "sisa_setelah_tetap"
 ]
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.dirname(BASE_DIR)
+
+def find_file(filename):
+    for folder in (BASE_DIR, ROOT_DIR, "."):
+        path = os.path.join(folder, filename)
+        if os.path.exists(path):
+            return path
+    return filename
+
 @st.cache_resource
 def load_model():
     try:
-        return joblib.load("model_budget_terbaik.pkl")
+        return joblib.load(find_file("model_budget_terbaik.pkl"))
     except Exception:
-        # Version-resilient fallback: latih ulang otomatis dari dataset publik CSV jika .pkl gagal dimuat
-        df = pd.read_csv("data finance.csv")
+        df = pd.read_csv(find_file("data finance.csv"))
         expense_cols = [
             "Rent", "Loan_Repayment", "Insurance", "Groceries", "Transport",
             "Eating_Out", "Entertainment", "Utilities", "Healthcare", "Education", "Miscellaneous"
@@ -73,6 +82,7 @@ def load_model():
         model = GradientBoostingClassifier(n_estimators=150, max_depth=4, learning_rate=0.1, random_state=42)
         model.fit(df[FEATURE_COLS], df["target"])
         return model
+
 
 model = load_model()
 
